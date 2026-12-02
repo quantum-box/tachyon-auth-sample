@@ -3,8 +3,9 @@ kind: CloudApps
 metadata:
   name: auth-sample
   # The Cloud App lives in the host tenant; Tachyon rejects manifest writes
-  # to any other tenant. Sign-in still goes through the auth-sample operator
-  # tenant set in NEXT_PUBLIC_OPERATOR_ID below.
+  # to any other tenant. Sign-in goes through the auth-sample operator
+  # (a child of the host tenant) set in NEXT_PUBLIC_OPERATOR_ID below, so the
+  # public demo account has no access to the host tenant.
   tenantId: tn_01hjjn348rn3t49zz6hvmfq67p
 spec:
   apps:
@@ -34,11 +35,11 @@ spec:
         - name: NEXT_PUBLIC_TACHYON_AUTH_URL
           value: https://api.n1.tachy.one
         - name: NEXT_PUBLIC_OAUTH2_CLIENT_ID
-          value: tachyon_oc_01kkvsaph1qxcp5k9fxvvrzdg2
+          value: 2ffhe374igmgpbvuhqg2ug0j1
         - name: NEXT_PUBLIC_REDIRECT_URI
           value: https://auth-sample.txcloud.app/callback
         - name: NEXT_PUBLIC_OPERATOR_ID
-          value: tn_01kthtvdwrhznnf8bs2v1b5s5a
+          value: tn_01m8vh54rd318zfa6jgnbdjw03
         - name: OAUTH2_CLIENT_SECRET
           valueFrom:
             secret: auth-sample/OAUTH2_CLIENT_SECRET
