@@ -1,0 +1,27 @@
+name: Tachyon Cloud App build
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: Tachyon build ID
+        type: string
+        required: true
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: tachyon-build-${{ inputs.build_id }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.1'
+      # App commands run inside the Action's Node.js container.
+      # Toolchains installed on this runner are not visible there.
+      - uses: quantum-box/tachyon-ops-action/cloud-app-build@adc35ed09d13a608ee8d82a28ed28b137bd3f5f0 # tachyon-ops-action#19
+        with:
+          build-id: ${{ inputs.build_id }}
